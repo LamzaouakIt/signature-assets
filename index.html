@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Ma signature | Metraco</title><link rel="stylesheet" href="app.css?v=22"><script src="app.js?v=22" defer></script></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Ma signature | Metraco</title><link rel="stylesheet" href="app.css?v=24"><script src="app.js?v=24" defer></script></head>
 <body><header><a class="brand" href="index.html">METRACO</a></header>
 <main><div class="intro"><h1>Créez votre signature.</h1><p>Complétez vos informations, puis copiez votre signature dans Gmail.</p></div>
 <div class="workspace"><section class="panel"><h2>Vos informations</h2><form id="employee-form" autocomplete="off">
@@ -7,6 +7,7 @@
 <label>Poste<input id="job" autocomplete="off" placeholder="Ex. Responsable Commercial" required maxlength="100"></label>
 <label for="phone">Téléphone</label><div class="phone-field"><span id="phone-prefix">+212</span><input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="6XX XXX XXX" required maxlength="32" aria-describedby="phone-prefix phone-help"></div>
 <p id="phone-help" class="hint">9 chiffres après +212. Vous pouvez aussi coller votre numéro complet.</p>
+<label>Adresse<textarea id="address" rows="2" autocomplete="off" required placeholder="Ex. 12 rue des Fleurs, Rabat"></textarea></label>
 <button class="primary" type="submit" id="copy">Copier ma signature</button><button class="text-button" type="button" id="clear">Effacer mes informations</button>
 <p id="status" role="status" aria-live="polite"></p></form></section>
 <section class="panel preview-panel"><div class="preview-heading"><h2>Votre signature</h2><span>Aperçu en direct</span></div><div class="signature-frame"><div id="signature-stage">        <table class="signature" role="presentation" cellspacing="0" cellpadding="0" width="813"
@@ -42,9 +43,9 @@
                             </td>
                         </tr>
                         <tr>
-                            <td style="padding-right:15px;">
+                            <td style="padding-right:14px;">
                                 <table class="contact" role="presentation" cellspacing="0" cellpadding="0"
-                                       width="538" style="width:538px; table-layout:auto; border-collapse:collapse; font-family:Verdana,Arial,Helvetica,sans-serif; font-weight:400; font-size:23.333333px; line-height:27px; color:#000;">
+                                       width="576" style="width:576px; table-layout:fixed; border-collapse:collapse; font-family:Verdana,Arial,Helvetica,sans-serif; font-weight:400; font-size:23.333333px; line-height:27px; color:#000;">
                                     <tr>
                                         <td class="contact-icon" width="38" height="36" style="width:38px; min-width:38px; height:36px; vertical-align:middle;">
                                             <img src="images/telephone.png" width="16" height="23" alt=""
@@ -80,12 +81,12 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="contact-icon" width="38" height="36" style="width:38px; min-width:38px; height:36px; vertical-align:middle;">
+                                        <td class="contact-icon" width="38" height="36" style="width:38px; min-width:38px; height:36px; vertical-align:top; padding-top:7px;">
                                             <img src="images/adresse.png" width="18" height="22" alt=""
                                                  style="display:block; margin-left:2.5px; width:18px; height:22px; border:0;">
                                         </td>
-                                        <td class="contact-text" style="font-size:23.333333px; font-weight:400; line-height:27px; vertical-align:middle; white-space:nowrap;">
-                                            413 Route El Jadida, 3ème étage, Casablanca
+                                        <td class="contact-text address" style="font-size:23.333333px; font-weight:400; line-height:27px; vertical-align:top; padding:4.5px 0; white-space:normal; word-wrap:break-word; overflow-wrap:anywhere;">
+                                            
                                         </td>
                                     </tr>
                                 </table>
@@ -98,8 +99,8 @@
                             </td>
                         </tr>
                         <tr>
-                            <td class="slogan" style="font-family:Arial,Helvetica,sans-serif; padding-left:6px; font-weight:400; font-size:21.052632px; line-height:23px; letter-spacing:3.65px; color:#575756; white-space:nowrap;">
-                                PEOPLE, BRANDS, A BRIGHTER TOMORROW
+                            <td class="slogan" nowrap style="font-family:Arial,Helvetica,sans-serif; padding-left:6px; font-weight:400; font-size:21.052632px; line-height:23px; letter-spacing:3.65px; color:#575756; white-space:nowrap;">
+                                PEOPLE,&nbsp;BRANDS,&nbsp;A&nbsp;BRIGHTER&nbsp;TOMORROW
                             </td>
                         </tr>
                     </table>
@@ -108,4 +109,4 @@
         </table>
 </div></div>
 <button type="button" id="magnify" aria-pressed="false" aria-controls="signature-stage">Agrandir la signature</button><p class="preview-note">Le logo, les icônes et les liens sont inclus dans la copie.</p><div id="video"><h2>Installer ma signature dans Gmail</h2><video controls playsinline preload="metadata" poster="apercu.jpg" src="installation.mp4" aria-label="Créer ou modifier votre signature dans Gmail"> <a href="installation.mp4">Voir la vidéo</a></video></div></section></div>
-<footer>Vos informations ne sont ni enregistrées ni envoyées par ce site. <span>Version 22</span></footer></main></body></html>
+<footer>Vos informations ne sont ni enregistrées ni envoyées par ce site.</footer></main></body></html>

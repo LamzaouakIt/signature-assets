@@ -9,6 +9,8 @@
   const last = document.querySelector('#last-name');
   const job = document.querySelector('#job');
   const phone = document.querySelector('#phone');
+  const address = document.querySelector('#address');
+  const addressCell = signature.querySelector('.address');
   const clean = value => value.trim().replace(/\s+/g, ' ');
   function formatField(field) {
     const normalize = text => (field === job ? text : text.replace(/\p{N}/gu, '')).toLocaleLowerCase('fr')
@@ -76,6 +78,13 @@
   function update() {
     signature.querySelector('.name').textContent = [clean(first.value), clean(last.value)].filter(Boolean).join(' ') || 'Prénom Nom';
     signature.querySelector('.job').textContent = clean(job.value) || 'Votre poste';
+    const lines = address.value.split(/\r?\n/).map(clean).filter(Boolean);
+    addressCell.replaceChildren();
+    if (!lines.length) addressCell.textContent = 'Votre adresse';
+    lines.forEach((line, index) => {
+      if (index) addressCell.append(document.createElement('br'));
+      addressCell.append(line);
+    });
     const telephone = signature.querySelector('a[href^="tel:"]');
     telephone.textContent = phone.value ? '+212 ' + phone.value : '+212 6XX XXX XXX';
     telephone.href = phone.value ? 'tel:+212' + phone.value.replace(/\D/g, '') : 'tel:';
@@ -84,7 +93,7 @@
     fit();
   }
   function valid() {
-    for (const input of [first, last, job]) input.setCustomValidity(clean(input.value) ? '' : 'Veuillez compléter ce champ.');
+    for (const input of [first, last, job, address]) input.setCustomValidity(clean(input.value) ? '' : 'Veuillez compléter ce champ.');
     for (const field of [first, last]) {
       if (!/^\p{L}[\p{L}\p{M}]*(?:[ ’'\p{Pd}]\p{L}[\p{L}\p{M}]*)*$/u.test(clean(field.value)))
         field.setCustomValidity('Utilisez uniquement des lettres, espaces, traits d’union ou apostrophes.');
@@ -111,6 +120,10 @@
       for (const node of textNodes) {
         const span = document.createElement('span');
         for (const prop of ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color']) span.style[prop] = style[prop];
+        if (source.classList.contains('slogan')) {
+          span.style.whiteSpace = 'nowrap';
+          span.style.webkitTextSizeAdjust = '100%';
+        }
         span.textContent = node.textContent.trim();
         node.replaceWith(span);
       }
@@ -184,6 +197,7 @@
   new ResizeObserver(fit).observe(stage);
   function clearForm() {
     form.reset();
+    address.setCustomValidity('');
     for (const field of [first, last, job, phone]) {
       field.value = '';
       field.setCustomValidity('');

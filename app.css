@@ -4,6 +4,9 @@
 
 
 
+textarea{display:block;width:100%;resize:vertical;min-height:72px;font:16px/1.45 Arial,Helvetica,sans-serif;margin-top:8px;padding:12px;border:1px solid #bccbd5;border-radius:6px;color:#18394b}
+textarea::placeholder{color:#788894;font-size:14px}
+textarea:focus{outline:3px solid #dcebf5;border-color:#2e5e80}
 #video{scroll-margin-top:20px;border-top:1px solid #e1e8ed;padding-top:20px}
 #video h2{margin-bottom:14px}
 video{display:block;width:100%;aspect-ratio:16/9;background:#18394b;border-radius:8px}
