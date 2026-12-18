@@ -159,6 +159,10 @@
       for (const node of textNodes) {
         const span = document.createElement('span');
         for (const prop of ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color']) span.style[prop] = style[prop];
+        if (source.classList.contains('slogan')) {
+          span.style.whiteSpace = 'nowrap';
+          span.style.webkitTextSizeAdjust = '100%';
+        }
         span.textContent = node.textContent.trim();
         node.replaceWith(span);
       }
