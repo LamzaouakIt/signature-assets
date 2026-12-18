@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><title>Configuration des adresses | Metraco</title><link rel="stylesheet" href="app.css?v=23"><link rel="stylesheet" href="admin.css?v=1"><script src="admin.js?v=1" defer></script></head>
+<body><header><a class="brand" href="index.html">METRACO</a><button type="button" class="text-button" id="logout" hidden>Se déconnecter</button></header>
+<main>
+<div class="intro"><h1>Configuration des adresses.</h1><p>Gérez les adresses proposées aux employés et leur lien de localisation.</p></div>
+
+<section class="panel admin-login" id="login-panel"><h2>Connexion administrateur</h2>
+<form id="login-form" autocomplete="on">
+<label>Identifiant<input id="login-user" name="username" autocomplete="username" required></label>
+<label>Mot de passe<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Se connecter</button>
+<p class="admin-status" id="login-status" role="status" aria-live="polite"></p>
+</form></section>
+
+<section class="panel" id="config-panel" hidden><h2>Adresses</h2>
+<p class="hint">Libellé : texte affiché dans la signature. Utilisez « ; » pour passer à la ligne. Lien : adresse https vers Google Maps (laisser vide pour une adresse non cliquable).</p>
+<form id="config-form">
+<div id="rows"></div>
+<button type="button" class="secondary" id="add-row">+ Ajouter une adresse</button>
+<button class="primary" type="submit" id="save">Enregistrer</button>
+<p class="admin-status" id="config-status" role="status" aria-live="polite"></p>
+</form></section>
+
+<template id="row-template"><div class="address-row">
+<label>Libellé<input class="row-label" required maxlength="200"></label>
+<label>Lien de localisation<input class="row-url" type="url" placeholder="https://maps.app.goo.gl/…" pattern="https://.*"></label>
+<div class="row-actions"><a class="row-test" target="_blank" rel="noopener">Tester</a><button type="button" class="row-up" aria-label="Monter">↑</button><button type="button" class="row-down" aria-label="Descendre">↓</button><button type="button" class="row-remove">Supprimer</button></div>
+</div></template>
+</main></body></html>

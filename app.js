@@ -9,6 +9,39 @@
   const last = document.querySelector('#last-name');
   const job = document.querySelector('#job');
   const phone = document.querySelector('#phone');
+  const address = document.querySelector('#address');
+  const defaultAddress = { label: '413 Route El Jadida, 3ème étage, Casablanca', url: '' };
+  // Fallback when the API is unreachable (e.g. local file preview). The live list is managed on admin.html.
+  const fallbackAddresses = [
+    '27 Avenue Ibn Khatib, Hay Bouramana',
+    '27 Avenue Ibn Khatib, Hay Bouramana, Fès',
+    '413 Route El Jadida, 3ème étage, Casablanca',
+    'Angle Rue Libourne et Route Ouled Ziane',
+    'Angle Rue Libourne et Route Ouled Ziane casablanca',
+    'Metraco C5PF+462, Had Soualem',
+    'N°209 Av. Al Madariss, Inezgane',
+    'Showroom : 27-B Av Ibn Khatib, Hay Bouramana, Fès ; Bureau : 35 Av Zohor, Sidi Brahim, Fès',
+    'Siège Fès : 27 Avenue Ibn Khatib, Hay Bouramana',
+  ].map(label => ({ label, url: '' }));
+  let addresses = [];
+  function setAddresses(list) {
+    addresses = list;
+    address.length = 1;
+    list.forEach((item, index) => address.add(new Option(item.label, String(index))));
+    address.selectedIndex = 0;
+    update();
+  }
+  async function loadAddresses() {
+    try {
+      const response = await fetch('/api/addresses', { cache: 'no-store' });
+      if (!response.ok) throw new Error(response.statusText);
+      const list = await response.json();
+      if (!Array.isArray(list) || !list.length) throw new Error('empty');
+      setAddresses(list);
+    } catch {
+      setAddresses(fallbackAddresses);
+    }
+  }
   const clean = value => value.trim().replace(/\s+/g, ' ');
   function formatField(field) {
     const normalize = text => (field === job ? text : text.replace(/\p{N}/gu, '')).toLocaleLowerCase('fr')
@@ -79,6 +112,20 @@
     const telephone = signature.querySelector('a[href^="tel:"]');
     telephone.textContent = phone.value ? '+212 ' + phone.value : '+212 6XX XXX XXX';
     telephone.href = phone.value ? 'tel:+212' + phone.value.replace(/\D/g, '') : 'tel:';
+    const chosen = addresses[address.value] || defaultAddress;
+    const addressCell = signature.querySelector('.address');
+    let target = addressCell;
+    addressCell.replaceChildren();
+    if (chosen.url) {
+      target = document.createElement('a');
+      target.href = chosen.url;
+      target.style.cssText = 'color:#000; text-decoration:none;';
+      addressCell.append(target);
+    }
+    chosen.label.split(' ; ').forEach((part, index) => {
+      if (index) target.append(document.createElement('br'));
+      target.append(part);
+    });
     phone.setCustomValidity('');
     status.textContent = '';
     fit();
@@ -91,6 +138,7 @@
     }
     const digits = phone.value.replace(/\D/g, '');
     phone.setCustomValidity(/^[5-7]\d{8}$/.test(digits) && /^[\d\s]+$/.test(phone.value) ? '' : 'Saisissez 9 chiffres commençant par 5, 6 ou 7 après +212.');
+    address.setCustomValidity(address.value ? '' : 'Choisissez votre adresse dans la liste.');
     return form.reportValidity();
   }
   function notice(message, error = false) {
@@ -184,6 +232,8 @@
   new ResizeObserver(fit).observe(stage);
   function clearForm() {
     form.reset();
+    address.selectedIndex = 0;
+    address.setCustomValidity('');
     for (const field of [first, last, job, phone]) {
       field.value = '';
       field.setCustomValidity('');
@@ -195,4 +245,5 @@
   window.addEventListener('load', fit);
   document.fonts.ready.then(fit);
   clearForm();
+  loadAddresses();
 })();

@@ -1,0 +1,15 @@
+.admin-login{max-width:420px}
+#config-panel{max-width:980px}
+.address-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:end;padding:14px 0;border-bottom:1px solid #edf1f4}
+.address-row label{margin-bottom:0}
+.row-actions{display:flex;gap:6px;align-items:center;padding-bottom:4px}
+.row-actions button,.secondary{border:1px solid #bccbd5;background:#fff;color:#2e5e80;border-radius:6px;padding:10px 12px;min-height:42px}
+.row-actions button:hover,.secondary:hover{background:#f0f5f8}
+.row-remove{color:#a13525!important}
+.row-test{font-size:13px;padding:0 6px}
+.row-test:not([href]){visibility:hidden}
+.secondary{display:block;margin:18px 0}
+.admin-status{font-size:13px;line-height:1.5;color:#285c43;margin:14px 0 0}
+.admin-status:empty{display:none}
+.admin-status.error{color:#a13525}
+@media(max-width:760px){.address-row{grid-template-columns:1fr}}
